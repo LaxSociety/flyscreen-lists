@@ -1,0 +1,31 @@
+name: A good site is blocked
+description: Tell us about a site that should not be on our lists.
+title: "Good site blocked: "
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. This page is public, so please leave out names, phone numbers,
+        message text and anything else personal.
+  - type: input
+    id: site
+    attributes:
+      label: Which site?
+      description: Just the name, such as example.com. Leave out anything after a slash.
+    validations:
+      required: true
+  - type: dropdown
+    id: list
+    attributes:
+      label: Which list?
+      options: [Scam, Caution, Ads, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How do you know it is a good site?
+      description: For example, it is your own business, or a school's official site.
+    validations:
+      required: true

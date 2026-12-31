@@ -1,0 +1,7 @@
+# Suggests updates to the three GitHub actions we use. Nothing merges by itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,143 @@
+name: Build lists
+
+on:
+  schedule:
+    # 13:37 UTC is 11:37 pm in Brisbane, which has no daylight saving. That is after
+    # HaGeZi's daily 11:00 UTC update, away from the busy start of the hour, and more
+    # than six hours before 6 am in case GitHub starts it late.
+    - cron: "37 13 * * *"
+  workflow_dispatch:
+    inputs:
+      accept_size_change:
+        description: "I checked a big change in size, and it is right"
+        type: boolean
+        default: false
+      publish_now:
+        description: "Publish even though it is a weekday between 6 am and 8 pm in Brisbane"
+        type: boolean
+        default: false
+
+permissions: {}
+
+# One at a time. A second run waits, so two runs can never publish over each other.
+concurrency:
+  group: lists
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # also makes a failure in the middle of a pipe count as a failure
+
+jobs:
+  # Handles untrusted downloads, so it cannot write anything and never sees the key.
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run the tests
+        run: python3 -m unittest
+
+      - name: Get the last manifest, to compare sizes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p work/previous
+          if tag=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name 2> work/problem.txt); then
+            gh release download "$tag" --pattern manifest.json --dir work/previous
+          elif grep -q "HTTP 404" work/problem.txt; then
+            echo "No release yet, so there is nothing to compare with."
+          else
+            cat work/problem.txt
+            exit 1
+          fi
+
+      - name: Build and check the lists
+        env:
+          ACCEPT_SIZE_CHANGE: ${{ inputs.accept_size_change }}
+          REPO: ${{ github.repository }}
+        run: |
+          options=(--repo "$REPO")
+          if [ -f work/previous/manifest.json ]; then options+=(--previous work/previous/manifest.json); fi
+          if [ "$ACCEPT_SIZE_CHANGE" = "true" ]; then options+=(--accept-size-change); fi
+          python3 -m blocklists build "${options[@]}"
+          cat work/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lists
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Never downloads from the sources. Checks the files again, signs, publishes.
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stay quiet on weekdays from 6 am to 8 pm in Brisbane
+        env:
+          PUBLISH_NOW: ${{ inputs.publish_now }}
+        run: |
+          if [ "$PUBLISH_NOW" = "true" ]; then
+            echo "The owner asked to publish now."
+          else
+            python3 -m blocklists may-publish
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lists
+          path: dist/
+
+      - name: Check the files again
+        run: python3 -m blocklists verify --unsigned
+
+      - name: Sign the manifest
+        env:
+          SIGNING_KEY: ${{ secrets.LISTS_SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::There is no signing key yet. See docs/SETUP.md."
+            exit 1
+          fi
+          key="$RUNNER_TEMP/signing-key.pem"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$key")
+          python3 -m blocklists sign "$key"
+          python3 -m blocklists verify
+
+      # A draft is invisible until every file is up, so nobody can fetch half a release.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(python3 -c 'import json; print(json.load(open("dist/manifest.json"))["release_tag"])')
+          gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
+            --notes "Fresh lists. How to use them, and how to report a mistake, is in the README."
+          gh release edit "$tag" --draft=false --latest
+
+      - name: Delete our releases beyond the newest 30
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release list --limit 200 --json tagName --jq '.[].tagName' > tags.txt
+          python3 -m blocklists old-releases --keep 30 < tags.txt > old.txt
+          while read -r tag; do gh release delete "$tag" --yes --cleanup-tag; done < old.txt
