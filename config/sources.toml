@@ -1,0 +1,86 @@
+# Where the lists come from and how careful we are with them.
+# Read SOURCES.md before you add or change a source.
+
+[limits]
+max_shrink = 0.30       # stop if a list loses more than 30% since the last release
+max_grow = 0.50         # stop if a list gains more than 50% since the last release
+max_bad_share = 0.01    # stop if more than 1% of a source's lines are not domain names
+max_canaries = 3        # stop if one source lists more than 3 protected sites by their main address
+max_bytes = 62914560    # never read more than 60 MB from one source
+stale_after_days = 7    # apps should warn when the lists are older than this
+
+[guard]
+site_files = ["allowlist/global.txt", "allowlist/australia.txt", "allowlist/india.txt"]
+mistakes_file = "allowlist/known-mistakes.txt"
+platform_file = "allowlist/platforms.txt"
+suffix_file = "data/public_suffix_rules.txt"
+min_sites = 500
+min_platforms = 250
+min_suffixes = 9000
+# The Public Suffix List covers everything under these, but each name belongs to
+# one person or one server, so a single bad one can be blocked safely.
+single_owner = ["compute-1.amazonaws.com", "eth.limo", "eth.link", "localto.net", "raw.icp0.io"]
+
+# level = "block"    good enough to block on its own
+# level = "caution"  names only this source knows go on the separate caution list
+
+[[source]]
+id = "hagezi-tif-medium"
+name = "HaGeZi Threat Intelligence Feeds, medium"
+category = "scam"
+level = "block"
+licence = "GPL-3.0-only"
+licence_url = "https://github.com/hagezi/dns-blocklists/blob/main/LICENSE"
+homepage = "https://github.com/hagezi/dns-blocklists"
+mistakes = "https://github.com/hagezi/dns-blocklists/issues"
+min_entries = 130000
+max_entries = 520000
+urls = [
+  "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.medium-onlydomains.txt",
+  "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt",
+]
+
+[[source]]
+id = "destroylist-primary"
+name = "Destroylist, curated (primary) list"
+category = "scam"
+level = "block"
+licence = "MIT"
+licence_url = "https://github.com/phishdestroy/destroylist/blob/main/LICENSE"
+homepage = "https://github.com/phishdestroy/destroylist"
+mistakes = "https://phishdestroy.io/appeals/"
+min_entries = 120000
+max_entries = 600000
+urls = [
+  "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt",
+  "https://cdn.jsdelivr.net/gh/phishdestroy/destroylist@main/list.txt",
+]
+
+[[source]]
+id = "phishing-database-active"
+name = "Phishing.Database, active domains"
+category = "scam"
+level = "caution"
+licence = "MIT"
+licence_url = "https://github.com/Phishing-Database/Phishing.Database/blob/master/LICENSE"
+homepage = "https://github.com/Phishing-Database/Phishing.Database"
+mistakes = "https://github.com/Phishing-Database/Phishing.Database/issues"
+min_entries = 190000
+max_entries = 800000
+urls = ["https://phish.co.za/latest/phishing-domains-ACTIVE.txt"]
+
+[[source]]
+id = "hagezi-pro-mini"
+name = "HaGeZi Multi PRO, mini"
+category = "ads"
+level = "block"
+licence = "GPL-3.0-only"
+licence_url = "https://github.com/hagezi/dns-blocklists/blob/main/LICENSE"
+homepage = "https://github.com/hagezi/dns-blocklists"
+mistakes = "https://github.com/hagezi/dns-blocklists/issues"
+min_entries = 60000
+max_entries = 250000
+urls = [
+  "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.mini-onlydomains.txt",
+  "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.mini-onlydomains.txt",
+]

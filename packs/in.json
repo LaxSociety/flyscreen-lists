@@ -1,0 +1,126 @@
+{
+  "$schema": "./schema.json",
+  "format": 1,
+  "country": "IN",
+  "name": "India",
+  "calling_code": "91",
+  "version": 1,
+  "updated": "2027-01-01",
+  "summary": "Registered businesses in India end their sender name with a letter that says what kind of text it is. That makes promotions easy to hide without touching bank codes or government messages.",
+  "sender_rules": [
+    {
+      "id": "in-text-promotion",
+      "title": "Promotions (-P)",
+      "match": "ends_with",
+      "value": "-P",
+      "action": "hide",
+      "on_by_default": true,
+      "why": "A sender name ending in -P is a registered promotion. Hiding stops the notification. The text stays in the inbox.",
+      "examples": { "matches": ["XX-BRAND-P", "ab-offers-p"], "does_not_match": ["XX-MYBANK-T", "XX-BRAND", "PROMO"] },
+      "sources": ["pib-tcccpr-2025"]
+    },
+    {
+      "id": "in-text-service",
+      "title": "Service messages (-S)",
+      "match": "ends_with",
+      "value": "-S",
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "A sender name ending in -S is about something you already use, such as a delivery or a booking.",
+      "examples": { "matches": ["XX-COURIR-S"], "does_not_match": ["XX-BRAND-P"] },
+      "sources": ["pib-tcccpr-2025"]
+    },
+    {
+      "id": "in-text-transaction",
+      "title": "Transactions (-T)",
+      "match": "ends_with",
+      "value": "-T",
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "A sender name ending in -T carries things like bank alerts and one-time codes. Hiding one could lock you out of an account.",
+      "examples": { "matches": ["XX-MYBANK-T"], "does_not_match": ["XX-BRAND-P"] },
+      "sources": ["pib-tcccpr-2025"]
+    },
+    {
+      "id": "in-text-government",
+      "title": "Government messages (-G)",
+      "match": "ends_with",
+      "value": "-G",
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "A sender name ending in -G is from the government. It was made a separate group so people would not miss these messages.",
+      "examples": { "matches": ["XX-STATEG-G"], "does_not_match": ["XX-BRAND-P"] },
+      "sources": ["pib-tcccpr-2025"]
+    }
+  ],
+  "number_rules": [
+    {
+      "id": "in-call-service",
+      "title": "Service calls (1600 and 1601)",
+      "starts_with": ["1600", "1601"],
+      "digits": [10],
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "1600 is set aside for banks, insurers, pension bodies and government. 1601 is for other services such as utilities and couriers. India's regulator says apps may not tag, block or filter these calls. You can still block a number on your own phone if you choose to.",
+      "sources": ["trai-note-2026-07", "trai-regulation-2026-09"]
+    },
+    {
+      "id": "in-call-promotion",
+      "title": "Promotional calls (140)",
+      "starts_with": ["140"],
+      "digits": [10],
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "140 is for registered promotional calls. India's regulator says the way to stop them is the Do Not Disturb register, and that apps may not tag or filter them, because someone may have asked for calls from that sector. Use Do Not Disturb, or block a number on your own phone if you choose to.",
+      "sources": ["trai-note-2026-07", "trai-regulation-2026-09"]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Stop promotional calls at the source",
+      "text": "Turn on Do Not Disturb with your phone company or in the TRAI DND app. It stops registered promotions. It does not stop scammers, or people using ordinary mobile numbers.",
+      "sources": ["trai-note-2026-07"]
+    },
+    {
+      "title": "The first two letters do not help",
+      "text": "In a sender name such as XX-BRAND-P, the first two letters are the phone company and region. They say nothing about whether a text is genuine, so there is no rule for them.",
+      "sources": ["trai-prefixes-2020"]
+    },
+    {
+      "title": "The ending may be missing overseas",
+      "text": "We have not confirmed that the last letter survives when a text reaches an Indian number that is roaming. A missing letter is not a sign of a scam.",
+      "sources": ["pib-tcccpr-2025"]
+    },
+    {
+      "title": "For app makers: reporting spam",
+      "text": "The September 2026 rules say an app that lets people in India report spam must pass the report to the phone companies' shared platform. Do not add a report button for India without doing that.",
+      "sources": ["trai-regulation-2026-09"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pib-tcccpr-2025",
+      "title": "Press Information Bureau: TRAI strengthens consumer protection with amendments to TCCCPR 2018, 12 February 2025",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2102413",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "trai-note-2026-07",
+      "title": "TRAI press release 91 of 2026: how the 1600 and 140 series work, 10 July 2026",
+      "url": "https://trai.gov.in/sites/default/files/2026-07/PR_No91of2026.pdf",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "trai-regulation-2026-09",
+      "title": "TRAI regulation of 18 September 2026, regulation 34A and its explanatory notes",
+      "url": "https://www.trai.gov.in/sites/default/files/2026-09/Regulation_18092026.pdf",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "trai-prefixes-2020",
+      "title": "TRAI list of sender name prefixes, 16 June 2020",
+      "url": "https://www.trai.gov.in/sites/default/files/2024-09/Detail_Header_Prefixes_16062020.pdf",
+      "read_on": "2027-01-01"
+    }
+  ]
+}

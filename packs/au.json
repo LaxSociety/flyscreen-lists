@@ -1,0 +1,102 @@
+{
+  "$schema": "./schema.json",
+  "format": 1,
+  "country": "AU",
+  "name": "Australia",
+  "calling_code": "61",
+  "version": 1,
+  "updated": "2027-01-01",
+  "summary": "Since 1 July 2026, texts from business names that are not on the national register show as \"Unverified\". That is a reason to be careful, not proof of a scam.",
+  "sender_rules": [
+    {
+      "id": "au-text-unverified",
+      "title": "Unverified sender",
+      "match": "equals",
+      "value": "Unverified",
+      "action": "warn",
+      "on_by_default": true,
+      "message": "This business name is not on the national register. It may still be genuine. Do not tap links or call numbers in the text. Find the contact details yourself.",
+      "why": "The phone company swaps any unregistered business name for the word Unverified. Real businesses that have not registered yet show up this way too, so this rule warns and never hides.",
+      "examples": { "matches": ["Unverified", "UNVERIFIED"], "does_not_match": ["Unverified Ltd", "MyBank"] },
+      "sources": ["acma-unverified", "telstra-unverified"]
+    }
+  ],
+  "number_rules": [
+    {
+      "id": "au-business-lines",
+      "title": "Business lines (13, 1300 and 1800)",
+      "starts_with": ["13", "180"],
+      "digits": [6, 7, 8, 10],
+      "action": "leave_alone",
+      "on_by_default": true,
+      "why": "Banks, clinics, utilities and government use these numbers. Scammers can fake them too, so a call from one is not proof that it is genuine. If in doubt, hang up and call back on a number you looked up yourself.",
+      "sources": ["numbering-plan-2025", "telstra-spoofing"]
+    }
+  ],
+  "notes": [
+    {
+      "title": "All Unverified texts share one thread",
+      "text": "Your phone may group every Unverified text together. A scam can sit right beside a real message, so judge each one on its own.",
+      "sources": ["acma-register"]
+    },
+    {
+      "title": "A registered name only covers texts",
+      "text": "The register covers SMS and MMS with a business name. It does not cover texts from ordinary numbers, WhatsApp, iMessage or Messenger.",
+      "sources": ["acma-unverified"]
+    },
+    {
+      "title": "Mobile numbers",
+      "text": "Australian mobiles start with 04. The numbering plan also sets aside 05. Most are ordinary people, so there is no rule for them.",
+      "sources": ["numbering-plan-2025"]
+    },
+    {
+      "title": "Where to report",
+      "text": "Telstra customers can forward a scam text to 7226. Spam texts can be forwarded to the regulator, ACMA, on 0429 999 888. Standard message charges apply.",
+      "sources": ["telstra-7226", "acma-spam"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "acma-unverified",
+      "title": "ACMA: Getting text messages from businesses and organisations, updated 12 October 2026",
+      "url": "https://www.acma.gov.au/getting-text-messages-businesses-and-organisations",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "acma-register",
+      "title": "ACMA: About the SMS Sender ID Register",
+      "url": "https://www.acma.gov.au/about-register",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "telstra-unverified",
+      "title": "Telstra: Active scams, section on Unverified senders",
+      "url": "https://www.telstra.com.au/cyber-security-and-safety/active-scams",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "numbering-plan-2025",
+      "title": "Telecommunications Numbering Plan 2025 (F2025L00409), schedules 2 to 5",
+      "url": "https://www.legislation.gov.au/F2025L00409/asmade/2025-03-24/text/original/pdf",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "telstra-spoofing",
+      "title": "Telstra: Suspicious phone calls, 13 March 2025",
+      "url": "https://www.telstra.com.au/exchange/suspicious-phone-calls--what-telstra-is-doing-to-raise-the-alarm",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "telstra-7226",
+      "title": "Telstra: Reporting SMS and MMS scams",
+      "url": "https://www.telstra.com.au/exchange/cyber-security-and-safety/cyber-safety/reporting-sms-and-mms-scams-to-telstra---what-you-need-to-know",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "acma-spam",
+      "title": "ACMA: Dealing with spam",
+      "url": "https://www.acma.gov.au/dealing-with-spam",
+      "read_on": "2027-01-01"
+    }
+  ]
+}

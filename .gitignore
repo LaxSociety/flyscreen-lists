@@ -1,0 +1,8 @@
+__pycache__/
+/dist/
+/dist.new/
+/dist.old/
+/work/
+*.pem
+!/keys/lists-public-key.pem
+.DS_Store

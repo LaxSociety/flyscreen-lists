@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Country pack",
+  "description": "Rules and plain-English notes for one country. Rules can warn, silence or hide. They can never delete. See docs/PACKS.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "country", "name", "calling_code", "version", "updated", "summary", "sender_rules", "number_rules", "notes", "sources"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": 1, "description": "Version of this layout." },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166 two-letter code. The file name is the same code in lower case." },
+    "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+    "calling_code": { "type": "string", "pattern": "^[1-9][0-9]{0,2}$", "description": "Country calling code without the plus sign." },
+    "version": { "type": "integer", "minimum": 1, "description": "Add one every time the pack changes." },
+    "updated": { "$ref": "#/$defs/date" },
+    "summary": { "$ref": "#/$defs/text" },
+    "sender_rules": {
+      "type": "array",
+      "description": "Rules about the name shown as the sender of a text.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "match", "value", "action", "on_by_default", "why", "examples", "sources"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/title" },
+          "match": { "enum": ["equals", "starts_with", "ends_with"], "description": "Compared without regard to upper or lower case. Plain text only, never a pattern language." },
+          "value": { "type": "string", "minLength": 2, "maxLength": 40 },
+          "action": { "$ref": "#/$defs/action" },
+          "on_by_default": { "type": "boolean" },
+          "message": { "$ref": "#/$defs/text", "description": "What the app shows when the action is warn." },
+          "why": { "$ref": "#/$defs/text" },
+          "examples": {
+            "type": "object",
+            "description": "Made-up sender names. The validator runs the rule against them.",
+            "additionalProperties": false,
+            "required": ["matches", "does_not_match"],
+            "properties": {
+              "matches": { "$ref": "#/$defs/examples" },
+              "does_not_match": { "$ref": "#/$defs/examples" }
+            }
+          },
+          "sources": { "$ref": "#/$defs/source_ids" }
+        }
+      }
+    },
+    "number_rules": {
+      "type": "array",
+      "description": "Rules about the number that is calling or texting.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "starts_with", "digits", "action", "on_by_default", "why", "sources"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/title" },
+          "starts_with": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "description": "First digits as dialled inside the country, no spaces.",
+            "items": { "type": "string", "pattern": "^[0-9]{1,8}$" }
+          },
+          "digits": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "description": "How many digits the whole number can have, as dialled inside the country.",
+            "items": { "type": "integer", "minimum": 3, "maximum": 15 }
+          },
+          "action": { "$ref": "#/$defs/action" },
+          "on_by_default": { "type": "boolean" },
+          "message": { "$ref": "#/$defs/text", "description": "What the app shows when the action is warn." },
+          "why": { "$ref": "#/$defs/text" },
+          "sources": { "$ref": "#/$defs/source_ids" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Plain advice the app can show.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "text", "sources"],
+        "properties": {
+          "title": { "$ref": "#/$defs/title" },
+          "text": { "$ref": "#/$defs/text" },
+          "sources": { "$ref": "#/$defs/source_ids" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "url", "read_on"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" },
+          "url": { "type": "string", "pattern": "^https://[^ ]+$" },
+          "read_on": { "$ref": "#/$defs/date" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60 },
+    "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "text": { "type": "string", "minLength": 3, "maxLength": 600 },
+    "date": { "type": "string", "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" },
+    "action": {
+      "enum": ["leave_alone", "warn", "silence", "hide"],
+      "description": "leave_alone: no pack, list or country block may touch it unless the person chooses to. warn: show it with a message. silence: no sound. hide: no notification, but the message or call stays on the phone."
+    },
+    "examples": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+    "source_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+  }
+}

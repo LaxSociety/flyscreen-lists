@@ -1,0 +1,27 @@
+# Good sites that a source has listed by mistake. False-positive reports end up here.
+# They are taken out of every list, the same as the protected sites. The one
+# difference: seeing one again does not stop a release, because we already know.
+# One site per line. How each line works is explained in allowlist/README.md.
+
+# Found in Phishing.Database on 1 January 2027
+nflxvideo.net
+name.com
+getpocket.com
+apkpure.com
+microsoft.design
+amazon.ie
+amazonlogistics.eu
+mercadolibre.com.ar
+mercadolibre.com.uy
+mercadolibre.com.bo
+mercadolibre.cl
+banrisul.com.br
+asurion.com
+ccm.net
+iol.ie
+ardupilot.org
+canarytokens.com
+
+# Found in Destroylist on 1 January 2027
+airtelkenya.com
+maya.ph
