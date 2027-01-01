@@ -2,7 +2,7 @@
 
 Fresh lists of scam sites and ad servers, checked and signed every day, for phones and browsers. It also holds small rule packs for India and Australia.
 
-*The lists behind Flyscreen, a free and open-source blocker by Lax Society. Not open to the public yet.*
+*The lists behind Flyscreen, a free blocker by Lax Society that is still being built.*
 
 ## The files
 
