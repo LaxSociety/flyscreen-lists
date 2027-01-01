@@ -2,7 +2,7 @@
 
 ## Get a release safely
 
-1. Download `manifest.json` and `manifest.json.sig` from `https://github.com/OWNER/REPO/releases/latest/download/`.
+1. Download `manifest.json` and `manifest.json.sig` from `https://github.com/LaxSociety/flyscreen-lists/releases/latest/download/`.
 2. Check the signature over the exact bytes of `manifest.json`, before reading anything in it. If it fails, try once more, because a new release may have landed between the two downloads. If it fails again, keep the lists you have.
 3. Refuse a manifest whose `version` is lower than the last one you accepted. This stops someone feeding you an old list.
 4. For each file you need, compare its `sha256` with your copy. If it is different, download it from `download_from` plus the file name. That address points at this exact release, so files never get mixed.

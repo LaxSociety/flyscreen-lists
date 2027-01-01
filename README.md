@@ -1,8 +1,8 @@
-# lax-blocklists
+# Flyscreen lists
 
 Fresh lists of scam sites and ad servers, checked and signed every day, for phones and browsers. It also holds small rule packs for India and Australia.
 
-*This is a working name. Nothing is published yet, so the links below use OWNER/REPO as a stand-in.*
+*The lists behind Flyscreen, a free and open-source blocker by Lax Society. Not open to the public yet.*
 
 ## The files
 
@@ -28,7 +28,7 @@ Each entry covers that site and everything under it, so `example.com` also cover
 
 1. Open its settings and go to **Filter lists**.
 2. Choose **Add filter list…**
-3. Paste `https://github.com/OWNER/REPO/releases/latest/download/scam-filter.txt`
+3. Paste `https://github.com/LaxSociety/flyscreen-lists/releases/latest/download/scam-filter.txt`
 
 It takes up to about 20 seconds to load, then updates itself daily.
 
