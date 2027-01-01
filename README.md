@@ -14,7 +14,7 @@ Fresh lists of scam sites and ad servers, checked and signed every day, for phon
 | `ads.txt` | Ads and trackers | 123,472 | 2.6 MB |
 | `scam.bin`, `caution.bin`, `ads.bin` | The same three lists, packed small for a phone | as above | 2.2, 1.7 and 0.8 MB |
 | `pack-in.json`, `pack-au.json` | Rules and advice for India and Australia | | 10 KB |
-| `never-block.txt` | What a phone can't do without, such as emergency services, banks and sign-in pages. Never on any list. | 318 | 6 KB |
+| `never-block.txt` | What a phone can't do without, such as emergency services, banks and sign-in pages. Never on any list. | 319 | 6 KB |
 | `manifest.json`, `manifest.json.sig` | What is in the release, and the signature that proves it is ours | | 6 KB |
 | `flyscreen-lists.zip` | What the phone app needs, in one file. For the app without internet: download it, then add it on the Privacy page. | | 4 MB |
 

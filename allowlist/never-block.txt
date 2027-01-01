@@ -179,6 +179,7 @@ dbs.com
 
 # How banks and shops check that it is really you. Without an answer they may refuse, or ask more.
 online-metrix.net
+we-stats.com
 cardinalcommerce.com
 arcot.com
 securesuite.co.uk
