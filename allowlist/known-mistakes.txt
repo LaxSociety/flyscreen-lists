@@ -2,6 +2,9 @@
 # They are taken out of every list, the same as the protected sites. The one
 # difference: seeing one again does not stop a release, because we already know.
 # One site per line. How each line works is explained in allowlist/README.md.
+#
+# Most mistakes are one part of a good site, listed by itself: mail.kakao.com, but
+# not kakao.com. So write the whole site here, and note which part was listed.
 
 # Found in Phishing.Database on 1 January 2027
 nflxvideo.net
@@ -22,7 +25,89 @@ iol.ie
 ardupilot.org
 canarytokens.com
 optout.aboutads.info # where people turn off personal ads, run by the ad industry itself
+gravatar.com
+naver.com # blog. Korea's biggest portal and webmail
+mail.ru # help. Webmail
+yandex.ru # mc. Search and webmail
+plus.net # webmail. UK internet company
+vodafonemail.de # login. Webmail
+ee.co.uk # id. UK phone company
+swissid.ch # login. The Swiss sign-in service
+santander.de # einfachzahlen. Bank
+knab.nl # bieb. Bank
+transunion.com # notify. Credit records
+taxact.com # blog. US tax returns
+myob.com # paydirect. Accounts and payments, Australia
+britishgas.co.uk # link
+dhlecommerce.nl # my. DHL parcels, Netherlands
+ionos.ca # login. Web hosting and email
+ubisoft.com # forums
+roku.com # support
+saxo.com # auth. Bookshop, Denmark
+easemytrip.com # delivery. Travel, India
+emag.ro # pay. The biggest online shop in Romania, with the next two
+emag.hu
+emag.bg
+
+# Two shops with one site for each country. Several were listed, so all are here.
+mercadolibre.com
+mercadolibre.com.mx # articulo, listado, coleccionables
+mercadolibre.com.co
+mercadolibre.com.pe
+mercadolibre.com.ec
+mercadolibre.com.ve
+mercadolibre.com.py
+mercadolibre.com.do
+mercadolibre.com.pa
+mercadolibre.com.gt
+mercadolibre.com.hn
+mercadolibre.com.ni
+mercadolibre.com.sv
+mercadolibre.co.cr
+mercadolivre.com.br
+amazon.de
+amazon.fr
+amazon.it
+amazon.es
+amazon.nl
+amazon.se
+amazon.pl
+amazon.com.be
+amazon.ca
+amazon.com.mx
+amazon.com.br
+amazon.co.jp
+amazon.sg
+amazon.ae
+amazon.sa
+amazon.com.tr
+amazon.eg
+amazon.co.za
 
 # Found in Destroylist on 1 January 2027
 airtelkenya.com
 maya.ph
+kakao.com # mail. Webmail and accounts, Korea
+libero.it # mail1. Webmail, Italy
+oracle.com # linux, itweb, hrservices, kr.forums
+micard.co.jp # insurance. Credit cards, Japan
+phantom.com # trade. Crypto wallet
+steamchina.com # store. Steam's own site for China
+hermes.com # appointments. Shop
+westfield.com # click.email. Shopping centres
+simplilearn.com # accounts. Courses, India
+
+# Found in HaGeZi's Threat Intelligence Feeds on 1 January 2027
+dnb.no # info. Norway's biggest bank
+zenithbank.com # delivery. Bank, Nigeria
+payoneer.com # link. Payments
+riverty.com # support. Payments
+crypto.com # tax. Crypto exchange
+orange.fr # consent. Phone company and webmail, France
+vodafone.com.eg # mobileapps. Phone company, Egypt
+degussa-goldhandel.de # shop. Gold dealer, Germany
+wwfindia.org # join. Charity, India
+electrolux.com.au # shop. One company's four Australian brands, with the next three
+westinghouse.com.au
+aegaustralia.com.au
+beefeaterbbq.com.au

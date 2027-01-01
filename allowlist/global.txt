@@ -28,6 +28,7 @@ office365.com
 microsoft.com
 microsoft365.com
 microsoftonline.com
+microsoft # a whole ending only Microsoft can use, such as login.microsoft
 windows.com
 windowsupdate.com
 azure.com
@@ -109,7 +110,8 @@ playstation.com
 xbox.com
 nintendo.com
 
-# Money
+# Money. bank is an ending only open to banks that have been checked.
+bank
 paypal.com
 paypalobjects.com
 stripe.com
@@ -228,6 +230,7 @@ un.org
 europa.eu
 gov.uk
 nhs.uk
+gov # a whole ending only open to government bodies in the United States
 usa.gov
 nih.gov
 cdc.gov
