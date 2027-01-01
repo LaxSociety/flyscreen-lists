@@ -21,6 +21,7 @@ ccm.net
 iol.ie
 ardupilot.org
 canarytokens.com
+optout.aboutads.info # where people turn off personal ads, run by the ad industry itself
 
 # Found in Destroylist on 1 January 2027
 airtelkenya.com
