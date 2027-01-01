@@ -1,5 +1,6 @@
 # 2,226 official sites, checked by name on 1 January 2027. None was opened.
-# The builder does not read this file. It is here so the check can be repeated.
+# The builder reads this file as an alarm: if one of these sites, or its www, mail,
+# login and the like, is on the finished scam or ads list, nothing is published.
 #
 # For each one we looked up the name itself and www, mail, login, secure, m and id
 # under it, and anything else listed under it. The mistakes we found are in

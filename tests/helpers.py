@@ -16,6 +16,7 @@ CONFIG = """
 [limits]
 max_shrink = 0.30
 max_grow = 0.50
+max_grow_list = 0.20
 max_bad_share = 0.05
 max_canaries = 2
 max_bytes = 1000000
@@ -26,9 +27,13 @@ site_files = ["allowlist/sites.txt"]
 mistakes_file = "allowlist/mistakes.txt"
 platform_file = "allowlist/platforms.txt"
 suffix_file = "data/suffixes.txt"
+never_file = "allowlist/never.txt"
+important_file = "docs/important.txt"
 min_sites = 2
 min_platforms = 1
 min_suffixes = 2
+min_never = 1
+min_important = 1
 single_owner = ["one.test"]
 """
 
@@ -62,6 +67,8 @@ class ProjectTest(unittest.TestCase):
             SOURCE.format(id=i, category=c, level=v) for i, c, v in sources))  # fmt: skip
         self.write("allowlist/sites.txt", "bank.test\nmail.test\npost.test\n")
         self.write("allowlist/mistakes.txt", "shop.test\n")
+        self.write("allowlist/never.txt", "safe.test\npush.mail.test\n")
+        self.write("docs/important.txt", "council.test\n")
         self.write("allowlist/platforms.txt", "host.test\npages.mail.test\n")
         self.write("data/suffixes.txt", "// rules\ncom.test\n*.region.test\n*.one.test\n!free.region.test\n")
         for file in ("LICENSE", "NOTICE"):

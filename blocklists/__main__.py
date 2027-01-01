@@ -38,7 +38,7 @@ def summary(manifest, canary_hits):
                      if "entries" in item else f"| {name} | | {item['bytes'] / 1e3:.1f} KB |")  # fmt: skip
     lines += ["", "| Taken out | Scam | Caution | Ads |", "|---|---:|---:|---:|"]
     removed = manifest["removed"]
-    for reason in ("protected_site", "shared_platform", "public_suffix", "already_covered"):
+    for reason in ("never_blocked_name", "protected_site", "shared_platform", "public_suffix", "already_covered"):
         cells = " | ".join(f"{removed[name].get(reason, 0):,}" for name in ("scam", "caution", "ads"))
         lines.append(f"| {reason.replace('_', ' ').capitalize()} | {cells} |")
     lines += ["", "Protected sites a source listed by their main address (taken out):"]

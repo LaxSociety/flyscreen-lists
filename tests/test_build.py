@@ -103,9 +103,31 @@ class SafetyStops(ProjectTest):
         self.lists["good"] = names("scam", 12) + [f"x{n}.scam1.example" for n in range(8)]
         self.stops("The scam list went from 20 to 12", self.good)
 
+    def test_finished_list_suddenly_holds_many_more_names(self):
+        self.lists["adverts"] = names("ad", 25)  # a source may grow by half, but phones take the finished list unseen
+        self.stops("The ads list went from 20 to 25", self.good)
+
+    def test_an_important_site_is_listed(self):
+        for name in ("council.test", "login.council.test", "www.council.test"):
+            for source in ("good", "adverts"):
+                with self.subTest(name, source=source):
+                    old = self.lists[source]
+                    self.lists[source] = [*old, name]
+                    self.stops("important addresses would be blocked .*council.test", self.good, accept_size_change=True)
+                    self.lists[source] = old
+
+    def test_names_that_are_never_blocked_are_taken_out_of_every_list(self):
+        for source in ("good", "weak", "adverts"):
+            self.lists[source] = [*self.lists[source], "netbank.safe.test", "safe.test", "a.push.mail.test"]
+        made = self.build(self.good, now=NOW + timedelta(days=1))
+        for name in ("scam", "caution", "ads"):
+            self.assertEqual([line for line in self.listed(name) if "safe" in line or "push" in line], [], name)
+            self.assertEqual(made["removed"][name]["never_blocked_name"], 3)
+        self.assertEqual((self.out / "never-block.txt").read_text(), (self.root / "allowlist/never.txt").read_text())
+
     def test_normal_change_is_fine(self):
         self.lists["good"] = names("scam", 15)
-        self.lists["adverts"] = names("ad", 29)
+        self.lists["adverts"] = names("ad", 24)
         self.build(self.good, now=NOW + timedelta(days=1))
 
     def test_owner_can_accept_a_size_change_but_nothing_else(self):
@@ -163,6 +185,10 @@ class LastLook(ProjectTest):
 
     def test_protected_site_present(self):
         self.damage("bank.test would be blocked", "scam.txt", lambda data: data.replace(b"scam0.example", b"bank.test"))
+
+    def test_never_blocked_name_present(self):
+        self.damage("login.safe.test would be blocked|login.safe.test is a never blocked name|important addresses", "ads.txt",
+                    lambda data: data.replace(b"ad9.example", b"login.safe.test"))  # fmt: skip
 
     def test_page_of_a_protected_site_present(self):
         self.damage("login.bank.test is a protected site", "caution.txt",

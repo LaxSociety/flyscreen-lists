@@ -2,7 +2,7 @@ import unittest
 
 from blocklists import StopRelease
 from blocklists.build import load_config
-from blocklists.guard import PLATFORM, SITE, SUFFIX, Guard, read_names, tidy_suffixes
+from blocklists.guard import NEVER, PLATFORM, SITE, SUFFIX, Guard, read_names, tidy_suffixes
 
 from .helpers import REAL, ProjectTest
 
@@ -12,6 +12,7 @@ GUARD = Guard(
     suffixes=["com", "com.au", "gov.au", "qld.gov.au", "host.app", "*.region.net", "!free.region.net", "*.one.net"],
     single_owner=["one.net"],
     mistakes=["shop.com"],
+    never=["push.mail.com", "calls.net"],
 )
 
 
@@ -40,6 +41,11 @@ class WhyProtected(unittest.TestCase):
         self.check(SITE, "bank.com", "www.bank.com", "gov.au", whole_site=False)
         self.check(PLATFORM, "host.app", whole_site=False)
 
+    def test_never_blocked_wins_on_both_lists_with_all_that_is_under_it(self):
+        for whole_site in (True, False):
+            self.check(NEVER, "push.mail.com", "a.push.mail.com", "calls.net", "ims.mnc001.calls.net", whole_site=whole_site)
+        self.check(None, "ads.mail.com", "notcalls.net", "calls.net.evil.net", whole_site=False)
+
     def test_anything_above_a_protected_name(self):
         guard = Guard(sites=["my.shop.example"], platforms=["a.b.example"])
         self.assertEqual(guard.why_protected("shop.example"), SITE)
@@ -54,7 +60,7 @@ class WhyProtected(unittest.TestCase):
 
 class Files(ProjectTest):
     def test_emptied_allowlist_stops(self):
-        for file in ("allowlist/sites.txt", "allowlist/platforms.txt", "data/suffixes.txt"):
+        for file in ("allowlist/sites.txt", "allowlist/platforms.txt", "data/suffixes.txt", "allowlist/never.txt", "docs/important.txt"):
             with self.subTest(file):
                 old = (self.root / file).read_text()
                 self.write(file, "# nothing left\n" if "allow" in file else "")
@@ -104,6 +110,23 @@ class RealAllowlist(unittest.TestCase):
             "docs.google.com", "play.google.com", "apps.apple.com", "outlook.live.com", "web.whatsapp.com",
         ):  # fmt: skip
             self.assertTrue(self.guard.why_protected(name), name)
+
+    def test_what_must_get_through_even_if_an_ad_source_lists_it(self):
+        for name in (
+            "mtalk.google.com", "alt3-mtalk.google.com", "fcm.googleapis.com", "accounts.google.com", "play.google.com",
+            "connectivitycheck.gstatic.com", "courier.push.apple.com", "captive.apple.com", "netbank.commbank.com.au",
+            "ib.nab.com.au", "login.anz.com", "retail.onlinesbi.sbi", "upi.npci.org.in", "secure.paytm.in", "my.gov.au",
+            "my.health.gov.au", "triplezero.gov.au", "112.gov.in", "www.nic.in", "g.whatsapp.net", "recaptcha.net",
+            "ims.mnc001.mcc505.pub.3gppnetwork.org", "api.nordvpn.com", "controlplane.tailscale.com", "my.telstra.com.au",
+            # How four banks see that it is your phone. They were on the ad list until January 2027.
+            "log-2ffe60ee.westpac.com.au", "wup-2ffe60ee.westpac.com.au", "log-analytics.anz.com", "wup-analytics.anz.com",
+            "bcdn-analytics.anz.com", "collect.nab.com.au", "log-185a61e7.bendigobank.com.au", "h.online-metrix.net",
+        ):  # fmt: skip
+            self.assertEqual(self.guard.why_protected(name, whole_site=False), NEVER, name)
+
+    def test_adverts_of_the_same_companies_can_still_be_blocked(self):
+        for name in ("adservice.google.com", "iadsdk.apple.com", "app-measurement.com", "ads.yahoo.com", "ads.linkedin.com"):
+            self.assertIsNone(self.guard.why_protected(name, whole_site=False), name)
 
     def test_shared_endings_and_platforms(self):
         for name in (

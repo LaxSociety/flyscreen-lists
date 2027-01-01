@@ -1,0 +1,357 @@
+# Names that are never blocked, and neither is anything under them. Not by the ad list either.
+#
+# Two places use this one file. The builder takes these names out of every list, and the
+# Flyscreen app carries a copy and asks it before any list. So one wrong line in a source
+# can't keep back a bank login, a message or a call.
+#
+# What is under these names may bring an advert or a tracker. That is the price, and it is
+# small: a few dozen names. So add a name only if something important breaks without it, and
+# write it as exactly as you can: mtalk.google.com, and not google.com.
+#
+# One name per line. After a change here, copy the file into the app, where a test compares them.
+
+# Emergency, government and health, Australia
+gov.au # covers triplezero.gov.au, my.gov.au, health.gov.au and healthdirect.gov.au
+flyingdoctor.org.au
+healthdirect.org.au
+lifeblood.com.au
+redcross.org.au
+beyondblue.org.au
+lifeline.org.au
+kidshelpline.com.au
+13yarn.org.au
+1800respect.org.au
+idcare.org
+medibank.com.au
+bupa.com.au
+hcf.com.au
+nib.com.au
+hbf.com.au
+ahm.com.au
+healthengine.com.au
+hotdoc.com.au
+snp.com.au
+qml.com.au
+
+# Emergency, government and health, India
+gov.in # covers 112.gov.in, uidai.gov.in, digilocker.gov.in and cybercrime.gov.in
+nic.in
+mygov.in
+aiims.edu
+emri.in # ambulances
+practo.com
+1mg.com
+apollo247.com
+apollohospitals.com
+fortishealthcare.com
+maxhealthcare.in
+
+# Government and health, elsewhere
+gov # a whole ending only open to government bodies in the United States
+gov.uk
+nhs.uk
+govt.nz
+who.int
+
+# Banks and payments, Australia
+commbank.com.au
+cba.com.au
+westpac.com.au
+anz.com.au
+anz.com
+nab.com.au
+stgeorge.com.au
+banksa.com.au
+bankofmelbourne.com.au
+bankwest.com.au
+macquarie.com.au
+macquarie.com
+ing.com.au
+ubank.com.au
+up.com.au
+bendigobank.com.au
+adelaidebank.com.au
+boq.com.au
+mebank.com.au
+virginmoney.com.au
+suncorp.com.au
+suncorpbank.com.au
+amp.com.au
+hsbc.com.au
+citibank.com.au
+rabobank.com.au
+greatsouthernbank.com.au
+bankaust.com.au
+beyondbank.com.au
+peopleschoice.com.au
+heritage.com.au
+newcastlepermanent.com.au
+greater.com.au
+imb.com.au
+mystate.com.au
+defencebank.com.au
+policebank.com.au
+tmbank.com.au
+bankfirst.com.au
+qudosbank.com.au
+pnbank.com.au
+humebank.com.au
+bpay.com.au
+payid.com.au
+auspayplus.com.au
+visa.com.au
+mastercard.com.au
+latitudefinancial.com.au
+afterpay.com
+zip.co
+commsec.com.au
+
+# Banks and payments, India
+bank.in # only open to regulated banks
+sbi # a whole ending of the State Bank of India, such as retail.onlinesbi.sbi
+sbi.co.in
+onlinesbi.com
+sbicard.com
+hdfcbank.com
+hdfcbank.net
+icicibank.com
+axisbank.com
+axisbank.co.in
+kotak.com
+pnbindia.in
+netpnb.com
+bankofbaroda.in
+bankofbaroda.com
+canarabank.com
+unionbankofindia.co.in
+bankofindia.co.in
+indianbank.in
+centralbankofindia.co.in
+iob.in
+ucobank.com
+bankofmaharashtra.in
+idfcfirstbank.com
+indusind.com
+yesbank.in
+federalbank.co.in
+rblbank.com
+aubank.in
+bandhanbank.com
+idbibank.in
+southindianbank.com
+kvb.co.in
+hsbc.co.in
+rbi.org.in
+npci.org.in # upi.npci.org.in, every payment by UPI
+bhimupi.org.in
+paytm.com
+paytm.in # secure.paytm.in
+paytmbank.com
+phonepe.com
+bharatpe.com
+mobikwik.com
+cred.club
+razorpay.com
+payu.in
+billdesk.com
+ccavenue.com
+cashfree.com
+licindia.in
+
+# Banks and payments, everywhere
+bank # only open to banks that have been checked
+paypal.com
+paypalobjects.com
+stripe.com
+wise.com
+revolut.com
+visa.com
+mastercard.com
+americanexpress.com
+westernunion.com
+moneygram.com
+remitly.com
+hsbc.com
+citi.com
+citibank.com
+sc.com
+dbs.com
+
+# How banks and shops check that it is really you. Without an answer they may refuse, or ask more.
+online-metrix.net
+cardinalcommerce.com
+arcot.com
+securesuite.co.uk
+rsa3dsauth.com
+recaptcha.net
+hcaptcha.com
+arkoselabs.com
+funcaptcha.com
+challenges.cloudflare.com
+
+# Calls, texts and the networks under them
+3gppnetwork.org # calls over Wi-Fi and 4G
+jibe.google.com # RCS chats
+jibecloud.net
+telstra.com.au
+telstra.com
+bigpond.com
+bigpond.net.au
+optus.com.au
+optusnet.com.au
+vodafone.com.au
+tpg.com.au
+iinet.net.au
+aussiebroadband.com.au
+amaysim.com.au
+boost.com.au
+belong.com.au
+aldimobile.com.au
+lebara.com.au
+lycamobile.com.au
+dodo.com
+felixmobile.com.au
+superloop.com
+exetel.com.au
+southernphone.com.au
+tangerine.com.au
+nbnco.com.au
+jio.com
+airtel.in
+airtel.com
+myvi.in
+vodafoneidea.com
+bsnl.co.in
+bsnl.in
+actcorp.in
+hathway.com
+
+# Messages
+whatsapp.com
+whatsapp.net
+wa.me
+signal.org
+whispersystems.org
+telegram.org
+t.me
+messages.google.com
+
+# How a phone hears of a message or a call while an app is closed
+mtalk.google.com
+mtalk4.google.com
+alt1-mtalk.google.com
+alt2-mtalk.google.com
+alt3-mtalk.google.com
+alt4-mtalk.google.com
+alt5-mtalk.google.com
+alt6-mtalk.google.com
+alt7-mtalk.google.com
+alt8-mtalk.google.com
+mtalk-staging.google.com
+mtalk-dev.google.com
+fcm.googleapis.com
+fcmregistrations.googleapis.com
+fcmtoken.googleapis.com
+firebaseinstallations.googleapis.com
+android.apis.google.com
+android.googleapis.com
+push.apple.com
+push-apple.com.akadns.net
+identity.apple.com
+ess.apple.com
+push.services.mozilla.com
+notify.windows.com
+wns.windows.com
+
+# How a phone finds out that it is online, or that a Wi-Fi wants a sign-in first
+connectivitycheck.gstatic.com
+connectivitycheck.android.com
+clients1.google.com
+clients3.google.com
+clients4.google.com
+www.google.com
+www.gstatic.com
+play.googleapis.com
+captive.apple.com
+captive.g.aaplimg.com
+connectivity.samsung.com.cn
+connect.rom.miui.com
+www.msftconnecttest.com
+www.msftncsi.com
+detectportal.firefox.com
+time.google.com
+time.android.com
+time.apple.com
+pool.ntp.org
+
+# Signing in, and staying safe
+accounts.google.com
+accounts.google.com.au
+accounts.google.co.in
+accounts.youtube.com
+myaccount.google.com
+oauth2.googleapis.com
+www.googleapis.com
+ssl.gstatic.com
+passwords.google.com
+safebrowsing.google.com
+safebrowsing.googleapis.com
+appleid.apple.com
+appleid.cdn-apple.com
+account.apple.com
+idmsa.apple.com
+gsa.apple.com
+icloud.com
+icloud-content.com
+microsoftonline.com
+login.live.com
+account.live.com
+login.microsoft.com
+account.microsoft.com
+msauth.net
+msftauth.net
+login.yahoo.com
+www.facebook.com
+duosecurity.com
+okta.com
+id.atlassian.com
+github.com
+release-assets.githubusercontent.com # where the newest lists come from
+objects.githubusercontent.com
+1password.com
+bitwarden.com
+haveibeenpwned.com
+digicert.com
+letsencrypt.org
+lencr.org
+pki.goog
+globalsign.com
+sectigo.com
+ocsp.apple.com
+
+# App stores and updates
+play.google.com
+play-fe.googleapis.com
+play-lh.googleusercontent.com
+android.clients.google.com
+dl.google.com
+gvt1.com
+update.googleapis.com
+apps.apple.com
+itunes.apple.com
+gs.apple.com
+swcdn.apple.com
+swdist.apple.com
+mesu.apple.com
+mzstatic.com
+galaxystore.samsung.com
+f-droid.org
+
+# Other VPN apps
+nordvpn.com
+tailscale.com
+protonvpn.com
+protonvpn.ch
+mullvad.net
+expressvpn.com
+surfshark.com

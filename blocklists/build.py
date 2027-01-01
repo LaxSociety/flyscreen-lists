@@ -41,12 +41,12 @@ def group_of(source):
     return "caution" if source["level"] == "caution" else source["category"]
 
 
-def check_change(label, now, before, limits):
+def check_change(label, now, before, limits, max_grow=None):
     """Stop when a list is suddenly far smaller or bigger than last time."""
     if not before:
         return
     change = (now - before) / before
-    if change < -limits["max_shrink"] or change > limits["max_grow"]:
+    if change < -limits["max_shrink"] or change > (max_grow or limits["max_grow"]):
         raise StopRelease(
             f"{label} went from {before:,} to {now:,} entries ({change:+.0%}). That is too big a jump to"
             " trust. If you checked and it is right, run again and accept the size change."
@@ -171,7 +171,7 @@ def build(root, out, work, *, raw=None, previous=None, accept_size_change=False,
         if not lists[name]:
             raise StopRelease(f"The {name} list came out empty.")
         if not accept_size_change:
-            check_change(f"The {name} list", len(lists[name]), old_files.get(f"{name}.txt"), limits)
+            check_change(f"The {name} list", len(lists[name]), old_files.get(f"{name}.txt"), limits, limits["max_grow_list"])
 
     # 3. Write everything to a side folder.
     staging = out.with_name(out.name + ".new")
@@ -198,6 +198,8 @@ def build(root, out, work, *, raw=None, previous=None, accept_size_change=False,
             write("scam-filter.txt", (header("!", *head) + rules + "\n").encode("ascii"), kind="filter", **about)
     for file_name, data in pack_files.items():
         write(f"pack-{file_name}", data, kind="pack", category="pack")
+    # The app carries a copy of this one. Whoever builds the app compares the two.
+    write("never-block.txt", (root / config["guard"]["never_file"]).read_bytes(), kind="never", category="never")
     for file_name in ("LICENSE", "NOTICE"):
         write(f"{file_name}.txt", (root / file_name).read_bytes(), kind="licence", category="licence")
 

@@ -73,7 +73,9 @@ static boolean has(ByteBuffer file, String name) throws Exception {
 
 To check a link, take the host name, make it lower case and `xn--`, and drop any dot at the end. Look it up, then remove the first part and try again, until only one part is left. For `a.b.example.com`, try `a.b.example.com`, `b.example.com`, then `example.com`.
 
-Check `scam` first, then `caution`.
+Check `never-block.txt` first. If the name or anything above it is in there, leave it alone. Then check `scam`, then `caution`.
+
+`never-block.txt` is a plain list of what a phone can't do without, such as emergency services, banks, sign-in pages and the addresses that bring calls and messages. None of it is in the three lists. Check it all the same, and build a copy into the app, so that a mistake of ours can't cut someone off.
 
 ### Why this and not a Bloom filter
 

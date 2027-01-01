@@ -2,8 +2,9 @@
 # Read SOURCES.md before you add or change a source.
 
 [limits]
-max_shrink = 0.30       # stop if a list loses more than 30% since the last release
-max_grow = 0.50         # stop if a list gains more than 50% since the last release
+max_shrink = 0.30       # stop if a source or a list loses more than 30% since the last release
+max_grow = 0.50         # stop if a source gains more than 50% since the last release
+max_grow_list = 0.20    # stop if a finished list gains more than 20%. Phones take it without anybody looking
 max_bad_share = 0.01    # stop if more than 1% of a source's lines are not domain names
 max_canaries = 3        # stop if one source lists more than 3 protected sites by their main address
 max_bytes = 62914560    # never read more than 60 MB from one source
@@ -14,9 +15,13 @@ site_files = ["allowlist/global.txt", "allowlist/australia.txt", "allowlist/indi
 mistakes_file = "allowlist/known-mistakes.txt"
 platform_file = "allowlist/platforms.txt"
 suffix_file = "data/public_suffix_rules.txt"
+never_file = "allowlist/never-block.txt"
+important_file = "docs/official-hosts.txt"
 min_sites = 500
 min_platforms = 250
 min_suffixes = 9000
+min_never = 300
+min_important = 2000
 # The Public Suffix List covers everything under these, but each name belongs to
 # one person or one server, so a single bad one can be blocked safely.
 single_owner = ["compute-1.amazonaws.com", "eth.limo", "eth.link", "localto.net", "raw.icp0.io"]

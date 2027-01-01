@@ -14,6 +14,7 @@ Fresh lists of scam sites and ad servers, checked and signed every day, for phon
 | `ads.txt` | Ads and trackers | 123,472 | 2.6 MB |
 | `scam.bin`, `caution.bin`, `ads.bin` | The same three lists, packed small for a phone | as above | 2.2, 1.7 and 0.8 MB |
 | `pack-in.json`, `pack-au.json` | Rules and advice for India and Australia | | 10 KB |
+| `never-block.txt` | What a phone can't do without, such as emergency services, banks and sign-in pages. Never on any list. | 318 | 6 KB |
 | `manifest.json`, `manifest.json.sig` | What is in the release, and the signature that proves it is ours | | 6 KB |
 | `flyscreen-lists.zip` | What the phone app needs, in one file. For the app without internet: download it, then add it on the Privacy page. | | 4 MB |
 
@@ -76,10 +77,11 @@ We collect nothing about you. There are no accounts, no tracking and no server o
 Each run downloads the sources, tidies them, takes out sites that must never be blocked, then reads the finished files back and checks them again. If anything looks wrong, nothing is published and the last good release stays up. It stops when:
 
 - a source is missing, empty, cut short or not a list
-- a list shrinks by more than 30% or grows by more than 50%
+- a source shrinks by more than 30% or grows by more than 50%, or a finished list grows by more than 20%
 - more than 1% of a source's lines are not site names
 - a source lists more than three protected sites, which suggests it is broken or tampered with
 - a protected site, a shared ending such as `com.au`, or a whole shared platform such as `github.io` is in the finished files
+- one of about 2,800 important sites, or its `www`, `login`, `mail` and the like, is on the finished scam or ads list
 - a country pack breaks a rule
 
 A single bad page on a shared platform can still be blocked by its full address. The platform itself can't.

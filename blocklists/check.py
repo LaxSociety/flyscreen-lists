@@ -10,6 +10,11 @@ from .compact import build as build_compact
 from .domains import DOMAIN, is_listed
 
 
+# What people type and apps ask for under an important site. "" is the site itself.
+FORMS = ("", "www.", "login.", "mail.", "secure.", "m.", "id.", "my.", "online.", "accounts.", "auth.", "pay.")
+REALLY_A_TRACKER = {"id.google.com"}  # looked at by a person
+
+
 def check_files(folder):
     """Every file the manifest names is there, and is exactly what the manifest says."""
     folder = Path(folder)
@@ -67,6 +72,16 @@ def check_release(folder, guard):
             for address in (site, "www." + site):
                 if is_listed(address, as_set) or is_listed(address, packed):
                     raise StopRelease(f"{name}: {address} would be blocked. It must never be.")
+        # And about a few thousand important ones, but only the lists that block. If a source suddenly holds one of them,
+        # nobody knows what else is wrong in it. So nothing goes out before a person has looked.
+        if name != "caution":
+            hits = [form + site for site in sorted(guard.important | guard.sites) for form in FORMS
+                    if form + site not in REALLY_A_TRACKER and is_listed(form + site, as_set)]  # fmt: skip
+            if hits:
+                raise StopRelease(
+                    f"{name}: {len(hits)} important addresses would be blocked ({', '.join(hits[:8])}). Look at the source."
+                    " If it is a mistake, add the site to allowlist/known-mistakes.txt or allowlist/never-block.txt."
+                )
         # Then ask the allowlist about every entry.
         for entry in names:
             reason = guard.why_protected(entry, whole_site=name != "ads")

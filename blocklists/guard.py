@@ -16,7 +16,7 @@ SUFFIX_HEADER = """\
 // Version {version}. Changed from the original: comments removed,
 // names with non-English letters written in their xn-- form.
 """
-SITE, PLATFORM, SUFFIX = "protected site", "shared platform", "public suffix"
+NEVER, SITE, PLATFORM, SUFFIX = "never blocked name", "protected site", "shared platform", "public suffix"
 
 
 def read_names(path):
@@ -52,7 +52,10 @@ def tidy_suffixes(text):
 
 
 class Guard:
-    def __init__(self, sites, platforms, suffixes=(), single_owner=(), mistakes=()):
+    def __init__(self, sites, platforms, suffixes=(), single_owner=(), mistakes=(), never=(), important=()):
+        self.never = set(never)
+        # Sites that a finished list must not hold, in any of their usual forms. They are checked at the end, see check.py.
+        self.important = set(important) | self.never
         self.canaries = set(sites)
         self.sites = self.canaries | set(mistakes)
         self.platforms = set(platforms)
@@ -60,7 +63,7 @@ class Guard:
         if both:
             raise StopRelease(f"On both the site and the platform list: {', '.join(sorted(both))}")
         # Blocking something above a protected name would block the name too.
-        above = {p for name in self.sites | self.platforms for p in parents(name)}
+        above = {p for name in self.sites | self.platforms | self.never for p in parents(name)}
         self.above_canaries = {p for name in self.canaries for p in parents(name)}
         self.exceptions = {rule[1:] for rule in suffixes if rule.startswith("!")}
         self.wildcards = {rule[2:] for rule in suffixes if rule.startswith("*.")} - set(single_owner)
@@ -80,15 +83,19 @@ class Guard:
             raise StopRelease(f"On more than one site list: {', '.join(sorted(repeats))}")
         platforms = read_names(root / settings["platform_file"])
         suffixes = read_suffixes(root / settings["suffix_file"])
+        never = read_names(root / settings["never_file"])
+        important = read_names(root / settings["important_file"])
         # If one of these files was emptied by accident, the safety net is gone.
         for what, have, need in (
             ("protected sites", len(sites), settings["min_sites"]),
             ("shared platforms", len(platforms), settings["min_platforms"]),
             ("public suffixes", len(suffixes), settings["min_suffixes"]),
+            ("names that are never blocked", len(never), settings["min_never"]),
+            ("important sites", len(important), settings["min_important"]),
         ):
             if have < need:
                 raise StopRelease(f"Only {have} {what} loaded, expected at least {need}.")
-        return cls(sites, platforms, suffixes, settings["single_owner"], mistakes)
+        return cls(sites, platforms, suffixes, settings["single_owner"], mistakes, never, important)
 
     def is_canary(self, name):
         """Is this the front door of a protected site, or something above it?
@@ -101,8 +108,11 @@ class Guard:
         """Say why a name must not be blocked, or return None.
 
         whole_site=False is for the ad list, where ads.example.com may be blocked
-        while example.com itself may not.
+        while example.com itself may not. What is never blocked is safe with all
+        that is under it, on both lists.
         """
+        if name in self.never or any(parent in self.never for parent in parents(name)):
+            return NEVER
         for form in (name, name[4:]) if name.startswith("www.") else (name,):
             if form in self.exact:
                 return self.exact[form]
