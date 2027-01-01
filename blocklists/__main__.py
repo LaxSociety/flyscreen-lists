@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import StopRelease, fetch, signing
+from . import StopRelease, fetch, phone, signing
 from .build import build, load_config
 from .check import check_files, check_release
 from .domains import normalise, parents, parse
@@ -92,6 +92,9 @@ def main(arguments=None):
     c.add_argument("--folder", default="dist")
     c.add_argument("--key", default=str(PUBLIC_KEY))
 
+    c = commands.add_parser("zip", help="put what the phone app needs into one file, after signing")
+    c.add_argument("folder", nargs="?", default="dist")
+
     c = commands.add_parser("new-key", help="make the signing key, once")
     c.add_argument("private_key", help="where to save the private half, outside this project")
     c.add_argument("--public", default=str(PUBLIC_KEY))
@@ -125,6 +128,8 @@ def main(arguments=None):
         if not Path(a.key).exists():
             raise StopRelease(f"{a.key} is missing. Make the signing key first: see docs/SETUP.md.")
         print(f"Signed: {signing.sign(Path(a.folder) / 'manifest.json', a.private_key, signing.read_public_key(a.key))}")
+    elif a.command == "zip":
+        print(f"One file for the phone: {phone.make(a.folder)}")
     elif a.command == "new-key":
         key = signing.new_key(a.private_key, a.public)
         print(f"Private key: {a.private_key}  Keep it secret. Never commit it.")

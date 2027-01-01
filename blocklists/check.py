@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from . import StopRelease
+from . import StopRelease, phone
 from .compact import CompactSet
 from .compact import build as build_compact
 from .domains import DOMAIN, is_listed
@@ -18,7 +18,7 @@ def check_files(folder):
         files = manifest["files"]
     except (OSError, ValueError, KeyError) as problem:
         raise StopRelease(f"The manifest cannot be read: {problem}") from None
-    extra = {path.name for path in folder.iterdir()} - set(files) - {"manifest.json", "manifest.json.sig"}
+    extra = {path.name for path in folder.iterdir()} - set(files) - {*phone.SIGNED, phone.NAME}
     if extra:
         raise StopRelease(f"Files the manifest does not know about: {', '.join(sorted(extra))}")
     for name, item in files.items():
@@ -30,6 +30,8 @@ def check_files(folder):
         data = path.read_bytes()
         if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
             raise StopRelease(f"{name} does not match the manifest. It was changed or damaged.")
+    if (folder / phone.NAME).exists():
+        phone.check(folder, manifest)
     return manifest
 
 

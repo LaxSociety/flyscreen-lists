@@ -9,6 +9,10 @@
 5. Check the size and SHA-256 before you use a file. Swap it in only when it passes.
 6. If the time is past `stale_after`, tell the person the lists are old.
 
+## Get it as one file
+
+`flyscreen-lists.zip` is for apps that can't use the internet. The person downloads it and picks it in the app. It holds `manifest.json`, `manifest.json.sig`, `scam.bin`, `caution.bin`, the `pack-*.json` files, and the two notices. It isn't in the manifest, because the manifest is inside it. So check what is inside exactly like a download, steps 2 to 6. A zip from anywhere can be huge when unpacked: stop at a sensible size.
+
 ## The signature
 
 Plain Ed25519 (RFC 8032) over the bytes of `manifest.json`. The `.sig` file is the raw 64-byte signature. Build the public key into the app. Never download it.

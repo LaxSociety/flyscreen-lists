@@ -107,7 +107,7 @@ jobs:
       - name: Check the files again
         run: python3 -m blocklists verify --unsigned
 
-      - name: Sign the manifest
+      - name: Sign the manifest, and make the one file for phones
         env:
           SIGNING_KEY: ${{ secrets.LISTS_SIGNING_KEY }}
         run: |
@@ -119,6 +119,7 @@ jobs:
           trap 'rm -f "$key"' EXIT
           (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$key")
           python3 -m blocklists sign "$key"
+          python3 -m blocklists zip
           python3 -m blocklists verify
 
       # A draft is invisible until every file is up, so nobody can fetch half a release.
