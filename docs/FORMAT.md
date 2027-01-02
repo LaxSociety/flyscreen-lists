@@ -27,11 +27,32 @@ Plain Ed25519 (RFC 8032) over the bytes of `manifest.json`. The `.sig` file is t
 | `version` | Build time in UTC as a number, such as `202701011337`. Always goes up. |
 | `release_tag`, `download_from` | Where this exact release lives |
 | `built_at`, `stale_after` | Times in UTC |
+| `newest_versions` | The newest version of our own apps. Can be missing. See below. |
 | `files` | For each file: `kind`, `category`, `level`, `entries`, `bytes`, `sha256` |
 | `removed` | How many names the allowlist took out of each list, and why |
 | `sources` | Each source with its licence, count, size and SHA-256 |
 
 `level` is `block` or `caution`. Show something gentle for `caution`, such as "An older report mentions this site. Take care." Don't block it.
+
+Ignore any field you don't know. New ones can come without a new `format`.
+
+### The newest version of our apps
+
+```json
+"newest_versions": {
+  "flyscreen_chrome": "2027.102.21",
+  "flyscreen_android": "0.5.0"
+}
+```
+
+- `flyscreen_chrome` is [Flyscreen for Chrome](https://github.com/LaxSociety/flyscreen-browser/releases/latest), `flyscreen_android` is [Flyscreen for Android](https://github.com/LaxSociety/flyscreen/releases/latest).
+- Each is three whole numbers with dots between them, from 0 to 99999. Compare them one by one as numbers, not as text: `0.10.0` is newer than `0.9.0`.
+- One line, or all of it, can be missing. Then say nothing.
+- Take only the number from here. Build the address of the download page into the app.
+
+**Where it comes from.** The daily build asks GitHub for the latest release of each app. Drafts and pre-releases don't count. If there is no good answer, or the number looks odd, that line is left out and the lists go out as usual.
+
+**Who can change it.** Only someone who can publish a release in that app's own project, or who can change this project. An app that follows the rules above can't be led anywhere else by it: the worst a wrong number can do is say "New version" and open our own download page.
 
 ## Plain lists
 

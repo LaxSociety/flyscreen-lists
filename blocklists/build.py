@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import StopRelease, compact, packs
+from .apps import newest_versions
 from .check import check_release
 from .domains import drop_covered, parse
 from .fetch import fetch
@@ -108,7 +109,7 @@ def describe(data, **more):
     return {**more, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def build(root, out, work, *, raw=None, previous=None, accept_size_change=False, repo="", now=None, log=print):
+def build(root, out, work, *, raw=None, previous=None, accept_size_change=False, repo="", newest=None, now=None, log=print):
     root, out, work = Path(root), Path(out), Path(work)
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     version = int(f"{now:%Y%m%d%H%M}")
@@ -204,6 +205,7 @@ def build(root, out, work, *, raw=None, previous=None, accept_size_change=False,
         write(f"{file_name}.txt", (root / file_name).read_bytes(), kind="licence", category="licence")
 
     tag = f"lists-{version}"
+    versions = newest_versions(newest, log) if newest else {}
     manifest = {
         "format": 1,
         "version": version,
@@ -212,6 +214,7 @@ def build(root, out, work, *, raw=None, previous=None, accept_size_change=False,
         "built_at": f"{now:%Y-%m-%dT%H:%M:%SZ}",
         "stale_after": f"{now + timedelta(days=limits['stale_after_days']):%Y-%m-%dT%H:%M:%SZ}",
         "licence": LICENCE,
+        **({"newest_versions": versions} if versions else {}),
         "files": files,
         "removed": removed,
         "sources": source_info,

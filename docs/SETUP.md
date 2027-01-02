@@ -60,6 +60,12 @@ A stopped run is the safety net working. The last good release stays up. Open th
 
 If a source stays broken for a week, remove it from `config/sources.toml`, or set its level to `caution`.
 
+## When you publish an app
+
+Nothing to do here. The next daily run sees the new release of Flyscreen for Chrome or Android and puts its number into the manifest, so that the apps can say "New version". It only counts when it is an ordinary release, marked as the latest, with a tag like `v0.5.0`. The summary of each run shows which numbers it found.
+
+Everyone who can publish a release in those two projects can change that number. So give that right to nobody who shouldn't have it, and give no workflow there write access without need.
+
 ## Housekeeping
 
 - Each release is about 40 MB. The newest 30 are kept and older ones are deleted. Only tags that look like `lists-202701011337` are ever touched.

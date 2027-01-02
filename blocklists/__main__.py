@@ -46,6 +46,8 @@ def summary(manifest, canary_hits):
         lines.append(f"- {source}: {', '.join(names)}")
     if not canary_hits:
         lines.append("- none")
+    versions = [f"{app} {number}" for app, number in manifest.get("newest_versions", {}).items()]
+    lines += ["", f"Newest versions of our apps: {', '.join(versions) or 'none could be read'}"]
     return "\n".join(lines)
 
 
@@ -81,6 +83,7 @@ def main(arguments=None):
     c.add_argument("--previous", help="manifest.json of the last release, to compare sizes")
     c.add_argument("--accept-size-change", action="store_true", help="you checked a big change and it is right")
     c.add_argument("--repo", default="", help="owner/name on GitHub, for links in the files")
+    c.add_argument("--newest", help="folder with GitHub's answers about the latest release of each app")
 
     c = commands.add_parser("verify", help="check a folder of released files")
     c.add_argument("folder", nargs="?", default="dist")
@@ -112,7 +115,7 @@ def main(arguments=None):
     if a.command == "build":
         manifest = build(
             ROOT, a.out, a.work, raw=a.raw, previous=a.previous,
-            accept_size_change=a.accept_size_change, repo=a.repo,
+            accept_size_change=a.accept_size_change, repo=a.repo, newest=a.newest,
         )  # fmt: skip
         report = json.loads((Path(a.work) / "report.json").read_text("utf-8"))
         text = summary(manifest, report["main_sites_listed_by_sources"])

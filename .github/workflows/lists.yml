@@ -58,12 +58,22 @@ jobs:
             exit 1
           fi
 
+      # Ordinary releases only: GitHub leaves drafts and pre-releases out here. Whatever goes wrong, the lists still go out.
+      - name: Look up the newest version of our apps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/newest
+          look() { timeout 60 gh api "repos/$2/releases/latest" > "work/newest/$1.json" || echo "::warning::GitHub gave no newest version for $1"; }
+          look flyscreen_chrome LaxSociety/flyscreen-browser
+          look flyscreen_android LaxSociety/flyscreen
+
       - name: Build and check the lists
         env:
           ACCEPT_SIZE_CHANGE: ${{ inputs.accept_size_change }}
           REPO: ${{ github.repository }}
         run: |
-          options=(--repo "$REPO")
+          options=(--repo "$REPO" --newest work/newest)
           if [ -f work/previous/manifest.json ]; then options+=(--previous work/previous/manifest.json); fi
           if [ "$ACCEPT_SIZE_CHANGE" = "true" ]; then options+=(--accept-size-change); fi
           python3 -m blocklists build "${options[@]}"
